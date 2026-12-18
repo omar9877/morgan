@@ -1,0 +1,37 @@
+/* Boton de cerrar sesion fijo: no se desliza, siempre visible en todos los apartados */
+.boton-salir-fijo{position:fixed;top:.6rem;right:.7rem;z-index:2000;margin:0}
+.boton-salir-fijo button{display:inline-flex;align-items:center;gap:.4rem;border:0;border-radius:2rem;padding:.5rem .9rem;font-weight:600;font-size:.85rem;line-height:1;color:#fff;background:#dc3545;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.boton-salir-fijo button:hover{background:#bb2d3b}
+.boton-salir-fijo i{font-size:1.1rem}
+
+/* Que el boton fijo no tape el menu superior */
+#main > header{padding-right:7.5rem}
+
+/* Vista movil mas ordenada */
+@media (max-width: 991.98px){
+  #main{padding:1rem .75rem}
+  .page-content .card-body,.card-body{padding:.85rem}
+  .card-header{padding:.75rem .85rem}
+  .card-header h4,.card-header h5{font-size:1.05rem}
+  h2{font-size:1.35rem}
+  h3{font-size:1.2rem}
+  .table-responsive{-webkit-overflow-scrolling:touch}
+  table.table{font-size:.85rem}
+  table.table th,table.table td{padding:.5rem .55rem;white-space:nowrap;vertical-align:middle}
+  .btn{padding:.45rem .75rem}
+  .btn-sm{padding:.3rem .55rem}
+  .d-flex.justify-content-between,.d-flex.justify-content-end{flex-wrap:wrap;gap:.5rem}
+  .row>[class*="col-md-"],.row>[class*="col-lg-"]{width:100%}
+  .input-group{flex-wrap:nowrap}
+  .form-control,.form-select{font-size:1rem}
+  .modal-dialog{margin:.5rem}
+}
+
+@media (max-width: 575.98px){
+  .boton-salir-fijo button span{display:none}
+  .boton-salir-fijo button{padding:.6rem;border-radius:50%}
+  #main > header{padding-right:3.5rem}
+  .row.g-3>[class*="col-"]{width:100%}
+  .swal2-popup{width:92%!important;font-size:.95rem}
+  .pagination{flex-wrap:wrap;justify-content:center}
+}

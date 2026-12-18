@@ -1,0 +1,97 @@
+/* =====================================================================
+   PANEL DE ADMINISTRACIÓN (Mazer) · capa base
+   Se carga DESPUÉS de app.css y app-dark.css. Solo usa las variables del
+   sistema de diseño (strike-paleta.css), tanto en modo claro como oscuro:
+   el cambio de modo ocurre en las variables, no aquí.
+   ===================================================================== */
+
+/* ---------- Base ---------- */
+body, #app, #main { background: var(--ss-bg) !important; color: var(--ss-text); font-family: var(--ss-font-body); }
+h1, h2, h3, h4, h5, h6, .page-heading h3, .card-title { color: var(--heading-color, var(--ss-text)) !important; font-family: var(--ss-font-display); font-weight: 700; }
+a:not(.btn):not(.sidebar-link):not(.submenu-link):not(.page-link):not(.dropdown-item):not(.nav-link) { color: var(--ss-brand-text); }
+a:not(.btn):not(.sidebar-link):not(.submenu-link):not(.page-link):not(.dropdown-item):not(.nav-link):hover { color: var(--ss-brand-hover); }
+html[data-bs-theme="dark"] a:not(.btn):not(.sidebar-link):not(.submenu-link):not(.page-link):not(.dropdown-item):not(.nav-link):hover { color: var(--ss-text); }
+.text-muted, .text-gray-600 { color: var(--ss-text-soft) !important; }
+.page-heading h3:empty { display: none; }
+
+/* ---------- Menú lateral (siempre oscuro) ---------- */
+#sidebar .sidebar-wrapper { background: var(--ss-side-bg) !important; border-right: 1px solid var(--ss-negro-800); }
+#sidebar .logo { flex: 1 1 100%; min-width: 0; }
+#sidebar .logo a { display: block; text-decoration: none; }
+#sidebar .logo h2 { margin: 0; font-family: var(--ss-font-display); font-weight: 800; font-size: 1.75rem; line-height: 1.05; letter-spacing: .03em; text-transform: uppercase; white-space: normal; overflow-wrap: anywhere; color: var(--ss-crema) !important; }
+#sidebar .logo a::after { content: ""; display: block; width: 3.25rem; height: 4px; margin-top: .5rem; background: var(--ss-accent); border-radius: 2px; }
+#sidebar .sidebar-header > div { flex-wrap: wrap; row-gap: .75rem; }
+#sidebar .theme-toggle { margin-top: 0 !important; }
+#sidebar .sidebar-title { color: var(--ss-on-dark-soft) !important; font-weight: 600; text-transform: none; opacity: .85; }
+#sidebar .sidebar-link, #sidebar .submenu-link { color: var(--ss-side-text) !important; border-radius: var(--ss-r-md); min-height: var(--ss-tap); display: flex; align-items: center; transition: background-color var(--ss-dur-hover) ease, color var(--ss-dur-hover) ease; }
+#sidebar .sidebar-link i, #sidebar .sidebar-link svg { color: inherit !important; }
+#sidebar .sidebar-link:hover, #sidebar .submenu-link:hover { background: var(--ss-side-hover) !important; color: var(--ss-crema) !important; }
+#sidebar .sidebar-item.active > .sidebar-link { background: var(--ss-side-active-bg) !important; color: var(--ss-side-active-text) !important; font-weight: 700; }
+#sidebar .sidebar-item.active > .sidebar-link span, #sidebar .sidebar-item.active > .sidebar-link i { color: var(--ss-side-active-text) !important; }
+#sidebar .submenu, #sidebar .submenu-item { background: transparent !important; }
+#sidebar .submenu-item.active > .submenu-link { color: var(--ss-accent) !important; font-weight: 700; }
+#sidebar .sidebar-link:focus-visible, #sidebar .submenu-link:focus-visible { outline: 3px solid var(--ss-accent); outline-offset: 2px; }
+#sidebar .sidebar-link span { font-family: var(--ss-font-display); font-size: 1.1875rem; font-weight: 600; letter-spacing: .02em; }
+#sidebar .sidebar-link .badge { font-family: var(--ss-font-body); }
+.theme-toggle svg { color: var(--ss-side-text); }
+.theme-toggle .form-check-input { background-color: var(--ss-negro-600) !important; border-color: var(--ss-negro-600) !important; }
+.theme-toggle .form-check-input:checked { background-color: var(--ss-crema) !important; border-color: var(--ss-crema) !important; }
+
+/* ---------- Tarjetas ---------- */
+.card { background: var(--ss-surface) !important; border: 1px solid var(--ss-border); border-radius: var(--ss-r-lg); box-shadow: var(--ss-sh-1); }
+.card-header { background: transparent !important; border-bottom: 1px solid var(--ss-border); }
+.card-footer { background: transparent !important; border-top: 1px solid var(--ss-border); }
+.stats-icon { border-radius: var(--ss-r-md); }
+.stats-icon.blue   { background: var(--ss-dark) !important; }
+.stats-icon.purple { background: var(--ss-accent) !important; }
+.stats-icon.purple i, .stats-icon.purple svg { color: var(--ss-on-accent) !important; fill: currentColor; }
+.stats-icon.green  { background: var(--ss-ok) !important; }
+.stats-icon.red    { background: var(--ss-danger) !important; }
+html[data-bs-theme="dark"] .stats-icon.blue { background: var(--ss-negro-600) !important; }
+
+/* ---------- Tablas ---------- */
+.table thead th { background: var(--ss-surface-sunken); }
+.table-responsive { border-radius: var(--ss-r-md); }
+
+/* ---------- Botones: Mazer trae colores propios, aquí se imponen los de marca ---------- */
+.btn-primary, .btn-primary:focus { background: var(--ss-brand) !important; border-color: var(--ss-brand) !important; color: var(--ss-on-brand) !important; }
+.btn-primary:hover, .btn-primary:active { background: var(--ss-brand-hover) !important; border-color: var(--ss-brand-hover) !important; color: var(--ss-on-brand) !important; }
+.btn-outline-primary { color: var(--ss-brand-text) !important; border-color: var(--ss-brand-text) !important; background: transparent !important; }
+.btn-outline-primary:hover { background: var(--ss-brand) !important; border-color: var(--ss-brand) !important; color: var(--ss-on-brand) !important; }
+.btn-info    { background: var(--ss-negro-700) !important; border-color: var(--ss-negro-700) !important; color: var(--ss-on-dark) !important; }
+.btn-warning { background: var(--ss-warn) !important; border-color: var(--ss-warn) !important; color: var(--ss-negro-950) !important; }
+.btn-success { background: var(--ss-ok) !important; border-color: var(--ss-ok) !important; color: var(--ss-blanco) !important; }
+.btn-danger  { background: var(--ss-danger) !important; border-color: var(--ss-danger) !important; color: var(--ss-blanco) !important; }
+.btn-info:hover, .btn-warning:hover, .btn-success:hover, .btn-danger:hover { filter: brightness(.92); }
+.bg-primary { background-color: var(--ss-brand) !important; color: var(--ss-on-brand) !important; }
+.text-primary { color: var(--ss-brand-text) !important; }
+.badge.bg-warning { color: var(--ss-negro-950) !important; }
+
+/* ---------- Formularios (Mazer pinta sus propios campos) ---------- */
+.form-label { color: var(--ss-text); font-weight: 600; }
+.form-text, small.text-muted { color: var(--ss-text-soft) !important; }
+.form-control, .form-select, textarea.form-control { background-color: var(--ss-surface) !important; border: 1px solid var(--ss-border-input) !important; color: var(--ss-text) !important; }
+html[data-bs-theme="dark"] .form-control, html[data-bs-theme="dark"] .form-select { background-color: var(--ss-negro-950) !important; }
+.form-control:disabled, .form-control[readonly] { background-color: var(--ss-surface-sunken) !important; opacity: .8; }
+.form-control:focus, .form-select:focus { border-color: var(--ss-brand-text) !important; box-shadow: var(--ss-ring); }
+.input-group-text { background-color: var(--ss-surface-sunken) !important; border: 1px solid var(--ss-border-input) !important; color: var(--ss-text-soft) !important; }
+.input-group-text i, .input-group-text svg { color: var(--ss-text-soft) !important; fill: currentColor; }
+.input-group:focus-within .input-group-text, .input-group:focus-within .form-control { border-color: var(--ss-brand-text) !important; }
+.input-group:focus-within .input-group-text i { color: var(--ss-brand-text) !important; }
+.input-group .form-control:focus { box-shadow: none; }
+.form-check-input { background-color: var(--ss-surface); border-color: var(--ss-border-input); }
+.form-check-input:checked { background-color: var(--ss-brand) !important; border-color: var(--ss-brand) !important; }
+.form-check-input:focus { box-shadow: var(--ss-ring); border-color: var(--ss-brand-text); }
+
+/* ---------- Paginación, menús, avisos ---------- */
+.pagination .page-link { background-color: var(--ss-surface) !important; color: var(--ss-text) !important; border: 1px solid var(--ss-border) !important; box-shadow: none !important; }
+.pagination .page-link:hover { background-color: var(--ss-brand-tint) !important; color: var(--ss-brand-text) !important; }
+.pagination .page-item.active .page-link { background-color: var(--ss-brand) !important; border-color: var(--ss-brand) !important; color: var(--ss-on-brand) !important; font-weight: 700; }
+.pagination .page-item.disabled .page-link { background-color: var(--ss-surface-sunken) !important; color: var(--ss-text-soft) !important; opacity: .6; }
+.pagination .page-link:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.dropdown-menu, .modal-content { background: var(--ss-surface); border: 1px solid var(--ss-border); color: var(--ss-text); border-radius: var(--ss-r-lg); }
+.dropdown-item { color: var(--ss-text); }
+.dropdown-item:hover { background: var(--ss-brand-tint); color: var(--ss-text); }
+.alert-primary, .alert-info { background: var(--ss-info-bg); border-color: var(--ss-info-border); color: var(--ss-info-text); }
+.breadcrumb-item.active, .breadcrumb .breadcrumb-item.active { color: var(--ss-text-soft); }
+html[data-bs-theme="dark"] .breadcrumb .breadcrumb-item.active, #main .breadcrumb .breadcrumb-item.active { color: var(--ss-text-soft) !important; }

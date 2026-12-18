@@ -1,0 +1,193 @@
+/* =====================================================================
+   MORGAN · capa de mejoras de UX/UI
+   Conserva la identidad de la tienda (tienda-visual.css): vino, dorado,
+   negro y crema, con tipografía Saira Condensed + Inter.
+   NO redefine colores ni fuentes: solo usa los tokens --ss-* de
+   strike-paleta.css. Se carga AL FINAL. Para quitarla, borra su <link>.
+   ===================================================================== */
+
+/* ---------- 1. Base y accesibilidad ---------- */
+html { scroll-padding-top: 96px; }
+::selection { background: var(--ss-brand); color: var(--ss-on-brand); }
+:focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 2px; }
+.btn:focus-visible, .form-control:focus-visible, .form-select:focus-visible { outline: none; box-shadow: var(--ss-ring); }
+img { max-width: 100%; height: auto; }
+.table td, .table th, .price, .current-price, .summary-value, .tarjeta-kpi { font-variant-numeric: tabular-nums; }
+.text-muted, .text-secondary { color: var(--ss-text-soft) !important; }
+a { transition: color var(--ss-dur-hover) ease; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 3000; padding: .6rem 1rem; border-radius: var(--ss-r-md);
+  background: var(--ss-dark); color: var(--ss-on-dark); font-weight: 600; text-decoration: none; transition: top var(--ss-dur-pop) var(--ss-ease-out); }
+.skip-link:focus { top: .75rem; }
+
+/* ---------- 2. Botones: área táctil cómoda y respuesta al toque ---------- */
+.btn { min-height: var(--ss-tap); display: inline-flex; align-items: center; justify-content: center; gap: .45rem; font-weight: 600; }
+.btn-sm { min-height: 2.25rem; }
+.btn:active { transform: scale(.98); }
+.btn[disabled], .btn.disabled { opacity: .55; cursor: not-allowed; }
+@media (hover: none) { .btn:hover { transform: none; } }
+
+/* ---------- 3. Formularios ---------- */
+.form-label, label { font-size: var(--ss-fs-sm); font-weight: 600; color: var(--ss-text); margin-bottom: .35rem; }
+.form-control, .form-select { min-height: var(--ss-field-h); border-radius: var(--ss-r-md); transition: border-color var(--ss-dur-hover) ease, box-shadow var(--ss-dur-pop) ease; }
+.form-control:focus, .form-select:focus { border-color: var(--ss-brand); box-shadow: var(--ss-ring); }
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--ss-danger); }
+.invalid-feedback { color: var(--ss-danger-text); font-size: var(--ss-fs-xs); }
+.form-text { color: var(--ss-text-soft); font-size: var(--ss-fs-xs); }
+textarea.form-control { min-height: 7rem; }
+.form-check-input { width: 1.2em; height: 1.2em; }
+.form-check-input:checked { background-color: var(--ss-brand); border-color: var(--ss-brand); }
+
+/* ---------- 4. Tarjetas, tablas y avisos ---------- */
+.card { border: var(--ss-card-border); border-radius: var(--ss-r-lg); box-shadow: var(--ss-sh-1); background: var(--ss-surface); }
+.card-header, .card-footer { background: transparent; border-color: var(--ss-border); }
+.card-header h4, .card-header h5, .card-title { font-size: var(--ss-fs-h6); margin: 0; }
+.table { --bs-table-bg: transparent; }
+.table thead th { font-size: var(--ss-fs-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--ss-text-soft); background: var(--ss-surface-sunken); white-space: nowrap; }
+.table-hover > tbody > tr:hover > * { background-color: var(--ss-brand-tint); }
+.table-responsive { border-radius: var(--ss-r-lg); -webkit-overflow-scrolling: touch; }
+.alert { border-radius: var(--ss-r-lg); font-size: var(--ss-fs-sm); }
+.badge { border-radius: var(--ss-r-pill); font-weight: 600; }
+.dropdown-menu { border: 1px solid var(--ss-border); border-radius: var(--ss-r-lg); box-shadow: var(--ss-sh-3); padding: .4rem; }
+.dropdown-item { border-radius: var(--ss-r-sm); min-height: 2.5rem; display: flex; align-items: center; }
+.dropdown-item:hover, .dropdown-item:focus { background: var(--ss-brand-tint); color: var(--ss-brand-text); }
+.modal-content { border: 1px solid var(--ss-border); border-radius: var(--ss-r-lg); box-shadow: var(--ss-sh-3); }
+.modal-backdrop.show { opacity: .45; }
+.nav-tabs .nav-link { color: var(--ss-text-soft); font-weight: 600; min-height: var(--ss-tap); }
+.nav-tabs .nav-link.active { color: var(--ss-brand-text); border-bottom-color: var(--ss-brand); }
+.page-link { min-width: 2.5rem; min-height: 2.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ss-r-sm) !important; margin: 0 .15rem; color: var(--ss-text); }
+.page-item.active .page-link { background: var(--ss-brand); border-color: var(--ss-brand); color: var(--ss-on-brand); }
+.progress-bar { background: var(--ss-brand); }
+.swal2-popup { border-radius: var(--ss-r-lg) !important; font-family: var(--ss-font-body); }
+.swal2-styled.swal2-confirm { background: var(--ss-brand) !important; }
+
+/* ---------- 5. Tienda ---------- */
+.header { transition: box-shadow var(--ss-dur-pop) ease; }
+.header.mg-scrolled { box-shadow: 0 6px 20px rgb(var(--ss-sombra-rgb) / .14); }
+.header .header-actions .header-action-btn { min-width: var(--ss-tap); min-height: var(--ss-tap); display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ss-r-pill); }
+.product-item .product-name a { line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.product-item .cart-btn { width: 100%; min-height: var(--ss-tap); }
+.product-item .action-btn { min-width: 2.5rem; min-height: 2.5rem; }
+.precio-ahorro { color: var(--ss-ok-text); background: var(--ss-ok-bg); border-radius: var(--ss-r-pill); padding: .1rem .55rem; font-size: var(--ss-fs-xs); font-weight: 600; }
+.disp { display: inline-flex; align-items: center; gap: .4rem; border-radius: var(--ss-r-pill); padding: .25rem .7rem; font-size: var(--ss-fs-xs); font-weight: 600; }
+.disp-ok { background: var(--ss-ok-bg); color: var(--ss-ok-text); }
+.disp-poco { background: var(--ss-warn-bg); color: var(--ss-warn-text); }
+.disp-agotado { background: var(--ss-danger-bg); color: var(--ss-danger-text); }
+.scroll-top { border-radius: 50%; background: var(--ss-brand); min-width: var(--ss-tap); min-height: var(--ss-tap); }
+.scroll-top:hover { background: var(--ss-brand-hover); }
+.mg-reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--ss-dur-enter) ease-out, transform var(--ss-dur-enter) var(--ss-ease-out); }
+.mg-reveal.mg-in { opacity: 1; transform: none; }
+img[loading="lazy"] { transition: opacity var(--ss-dur-enter) ease-out; }
+
+/* ---------- 6. Panel de administración ---------- */
+#main { padding: var(--ss-gutter); }
+.page-heading { margin-bottom: var(--ss-s-5); }
+.page-content .card { margin-bottom: var(--ss-s-5); }
+#sidebar .sidebar-menu .menu .sidebar-link { border-radius: var(--ss-r-md); min-height: var(--ss-tap); transition: background-color var(--ss-dur-hover) ease, color var(--ss-dur-hover) ease; }
+#sidebar .sidebar-item.active > .sidebar-link { background: var(--ss-side-active-bg); color: var(--ss-side-active-text); }
+.stats-icon { border-radius: var(--ss-r-md) !important; }
+
+/* Botón de cerrar sesión: fijo, con la marca y sin tapar el contenido */
+.boton-salir-fijo { top: calc(.7rem + env(safe-area-inset-top, 0px)); right: calc(.8rem + env(safe-area-inset-right, 0px)); }
+.boton-salir-fijo button { min-height: var(--ss-tap); background: var(--ss-surface); color: var(--ss-danger-text); border: 1px solid var(--ss-danger-border); box-shadow: var(--ss-sh-2); font-weight: 600; transition: background-color var(--ss-dur-hover) ease, transform var(--ss-dur-press) ease; }
+.boton-salir-fijo button:hover { background: var(--ss-danger-bg); }
+.boton-salir-fijo button:active { transform: scale(.96); }
+
+/* ---------- 7. Acceso del personal ---------- */
+#auth-left .form-control { background: var(--ss-surface); }
+
+/* ---------- 8. Tableta (768–991 px): ni móvil estirado ni escritorio apretado ---------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #main { padding: 1.25rem; }
+  .row > [class*="col-lg-"]:not([class*="col-md-"]) { width: 50%; }
+  .card-body { padding: 1.25rem; }
+  .table > :not(caption) > * > * { padding: .65rem .8rem; }
+}
+
+/* ---------- 9. Móvil ---------- */
+@media (max-width: 767.98px) {
+  .form-control, .form-select, textarea.form-control { font-size: 1rem; } /* evita el zoom automático de iOS */
+  .btn-sm { min-height: var(--ss-tap); }
+  .modal-dialog { margin: .5rem; }
+  .modal-body, .modal-header, .modal-footer { padding: 1rem; }
+  .modal-footer { flex-wrap: wrap; gap: .5rem; }
+  .modal-footer .btn { flex: 1 1 100%; }
+  /* Acciones principales de un formulario: anchas y a mano del pulgar */
+  form .d-flex.justify-content-end > .btn, form .d-flex.justify-content-between > .btn { flex: 1 1 100%; }
+  .dropdown-menu { max-width: calc(100vw - 1.5rem); }
+  .table thead th { position: sticky; top: 0; z-index: 1; }
+  .scroll-top { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Tablas que se convierten en tarjetas en móvil (opt-in: <table class="table table-apilada"> con data-label en cada <td>) */
+@media (max-width: 575.98px) {
+  .table-apilada thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-apilada tbody tr { display: block; margin-bottom: .75rem; border: 1px solid var(--ss-border); border-radius: var(--ss-r-md); background: var(--ss-surface); }
+  .table-apilada td { display: flex; justify-content: space-between; gap: 1rem; text-align: right; white-space: normal; border-bottom: 1px solid var(--ss-border); }
+  .table-apilada td:last-child { border-bottom: 0; }
+  .table-apilada td::before { content: attr(data-label); font-weight: 600; text-align: left; color: var(--ss-text-soft); }
+}
+
+/* ---------- 10. Preferencias del usuario ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .mg-reveal { opacity: 1; transform: none; }
+}
+@media print {
+  .header, .footer, #sidebar, .boton-salir-fijo, .scroll-top, .btn { display: none !important; }
+  .card { box-shadow: none; border-color: #ccc; }
+}
+
+/* ---------- 11. Fotos de puntos de entrega: carrusel automático ---------- */
+.st-lugar .fotos.fotos-auto { position: relative; display: block; gap: 0; background: var(--ss-surface-2); }
+.st-lugar .fotos__pista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.st-lugar .fotos__pista::-webkit-scrollbar { display: none; }
+.st-lugar .fotos-auto .fotos__slide { flex: 0 0 100%; min-width: 100%; scroll-snap-align: start; display: block; }
+.st-lugar .fotos-auto img, .st-lugar .fotos.fotos-una img { width: 100%; height: clamp(170px, 30vw, 230px); object-fit: cover; display: block; }
+.st-lugar .fotos.fotos-una a { flex: 1 1 100%; }
+.fotos__puntos { position: absolute; left: 0; right: 0; bottom: .55rem; display: flex; justify-content: center; gap: .35rem; pointer-events: none; }
+.fotos__puntos button { pointer-events: auto; width: .55rem; height: .55rem; padding: 0; border: 0; border-radius: var(--ss-r-pill); background: rgb(255 255 255 / .65); box-shadow: 0 0 0 1px rgb(var(--ss-sombra-rgb) / .35); transition: width var(--ss-dur-pop) var(--ss-ease-out), background-color var(--ss-dur-hover) ease; cursor: pointer; }
+.fotos__puntos button.activo { width: 1.4rem; background: var(--ss-accent); }
+.fotos__puntos button:focus-visible { outline: 2px solid var(--ss-accent); outline-offset: 2px; }
+
+/* ---------- 12. Móvil: cajones más compactos para ver más de un vistazo ---------- */
+@media (max-width: 575.98px) {
+  .row.g-5, .row.g-4, .row.g-3 { --bs-gutter-x: .6rem; --bs-gutter-y: .6rem; }
+  .section, section.section { padding-block: 1.75rem; }
+  .container { padding-inline: .75rem; }
+  /* Productos: 2 columnas, tarjeta baja */
+  .product-item { border-radius: var(--ss-r-md); }
+  .product-item .product-image { aspect-ratio: 1 / 1; }
+  .product-item .product-image img.img-principal, .product-item .product-image img.img-segunda { height: 100%; width: 100%; object-fit: contain; }
+  .product-item .product-info { padding: .5rem .55rem .15rem; }
+  .product-item .product-category { font-size: .7rem; }
+  .product-item .product-name a { font-size: .85rem; padding-block: .15rem; -webkit-line-clamp: 2; }
+  .product-item .product-rating { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; font-size: .72rem; }
+  .product-item .product-rating .stars i { font-size: .7rem; }
+  .product-item .current-price, .product-item .product-price { font-size: 1.05rem; }
+  .product-item > form { padding: 0 .55rem .55rem; }
+  .product-item > .cart-btn { width: calc(100% - 1.1rem); margin: 0 .55rem .55rem; }
+  .product-item .cart-btn { min-height: 2.5rem; padding: .3rem .5rem; font-size: .9rem; letter-spacing: .02em; }
+  .product-item .action-btn { width: 2.25rem; height: 2.25rem; font-size: .9rem; }
+  .tag-producto { top: 8px; left: 8px; padding: .2em .6em; font-size: .72rem; }
+  .disp, .precio-ahorro { font-size: .68rem; padding: .15rem .5rem; }
+  /* Tarjetas de la portada */
+  .cat-card { min-height: 150px; padding: var(--ss-s-4) 6.75rem var(--ss-s-4) var(--ss-s-4); }
+  .cat-card__nombre { font-size: 1.6rem; }
+  .cat-card__circulo { width: 100px; top: -1.5rem; border-width: 4px; }
+  .destacadas__grid { gap: 2rem var(--ss-s-4); }
+  .beneficio { padding: .75rem; }
+  /* Puntos de entrega y envíos */
+  .st-lugar { margin-bottom: .75rem; }
+  .st-lugar .cuerpo { padding: .7rem .8rem .8rem; }
+  .st-lugar h3 { font-size: 1.2rem; }
+  .st-lugar p { font-size: .9rem; margin-bottom: .2rem; }
+  .st-ciudad-cab { padding: .6rem 1.2rem .6rem .9rem; margin-bottom: .75rem; }
+  .st-ciudad-cab h2 { font-size: 1.6rem; }
+  .st-zona { font-size: 1.15rem; margin: .9rem 0 .45rem; }
+  .st-leyenda { padding: .65rem .75rem; }
+  /* Tarjetas y paneles en general */
+  .card-body { padding: .85rem; }
+  .card-header, .card-footer { padding: .7rem .85rem; }
+  .alert { padding: .7rem .9rem; }
+  .tarjeta-kpi, .stats-icon { transform: none; }
+}

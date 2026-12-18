@@ -1,0 +1,195 @@
+// Esquema actual de la base de datos (según las migraciones del proyecto)
+
+Table users {
+  id bigint [pk, increment]
+  name varchar
+  email varchar [unique]
+  telefono varchar(30) [null]
+  departamento varchar(40) [null]
+  direccion varchar [null]
+  password varchar
+  estado boolean [default: true]
+  deleted_at timestamp [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table categorias {
+  id bigint [pk, increment]
+  nombre varchar
+  slug varchar [unique]
+  descripcion text [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table productos {
+  id bigint [pk, increment]
+  categoria_id bigint [ref: > categorias.id]
+  nombre varchar
+  codigo varchar [unique]
+  descripcion_corta varchar
+  descripcion_larga text
+  precio_compra decimal(10,2)
+  porcentaje_ganancia decimal(5,2) [null, note: 'Si es null se usa el % global de ajustes']
+  precio_venta decimal(10,2)
+  stock int
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table producto_costos {
+  id bigint [pk, increment]
+  producto_id bigint [ref: > productos.id]
+  concepto varchar
+  monto decimal(10,2)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table producto_imagens {
+  id bigint [pk, increment]
+  producto_id bigint [ref: > productos.id]
+  imagen varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table producto_favoritos {
+  id bigint [pk, increment]
+  usuario_id bigint [ref: > users.id]
+  producto_id bigint [ref: > productos.id]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table carritos {
+  id bigint [pk, increment]
+  usuario_id bigint [ref: > users.id]
+  producto_id bigint [ref: > productos.id]
+  cantidad int
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table ordens {
+  id bigint [pk, increment]
+  usuario_id bigint [ref: > users.id]
+  total decimal(10,2)
+  divisa varchar
+  metodo_pago varchar [default: 'PayPal', note: 'PayPal o QR']
+  tipo_cambio decimal(10,4) [null]
+  estado_pago varchar [note: 'PENDIENTE, COMPLETED o RECHAZADO']
+  estado_orden varchar [note: 'Pendiente, Procesando, Enviada, Entregada o Cancelada']
+  transaccion_id varchar [note: 'Código de PayPal o referencia del comprobante QR']
+  direccion_envio varchar
+  verificado_por bigint [null, ref: > users.id]
+  verificado_at timestamp [null]
+  nota_admin text [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table detalle_ordens {
+  id bigint [pk, increment]
+  orden_id bigint [ref: > ordens.id]
+  producto_id bigint [ref: > productos.id]
+  cantidad int
+  precio decimal(10,2) [note: 'Precio de venta al momento de la compra']
+  costo decimal(10,2) [null, note: 'Costo total al momento de la compra']
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table ajustes {
+  id bigint [pk, increment]
+  nombre varchar
+  descripcion varchar
+  sucursal varchar
+  direccion text
+  telefono varchar
+  logo varchar
+  imagen_login varchar
+  qr_pago varchar [null]
+  email varchar
+  divisa varchar
+  porcentaje_ganancia decimal(5,2) [default: 30]
+  tipo_cambio decimal(10,4) [default: 1, note: 'Moneda base por 1 USD (se usa para cobrar en PayPal)']
+  pagina_web varchar
+  whatsapp varchar [null]
+  whatsapp_mensaje varchar [null]
+  created_at timestamp
+  updated_at timestamp
+}
+
+// ---------------------------------------------------------------------------------------
+// Agregado en la actualización de envíos (migración 2026_11_25_100000)
+// Nota: este archivo no incluye las tablas de inventario, finanzas, compras, recibos, etc.;
+// el esquema completo está en database/migrations.
+// ---------------------------------------------------------------------------------------
+
+// productos.precio_venta ahora siempre es un entero (se redondea al calcularlo)
+// ordens.usuario_id ahora es ON DELETE SET NULL (borrar un usuario no borra sus pedidos)
+// ordens.metodo_pago admite: PayPal, Tarjeta (cobrada vía PayPal), QR, EFECTIVO, TRANSFERENCIA
+
+Table puntos_entrega {
+  id bigint [pk, increment]
+  ciudad varchar(30) [note: 'La Paz o El Alto']
+  zona varchar(80)
+  nombre varchar(120)
+  direccion varchar(255)
+  referencia text [null]
+  horario varchar(120) [null]
+  maps_url varchar(500) [null, note: 'Enlace de Google Maps']
+  activo boolean [default: true]
+  orden int [default: 0]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table punto_entrega_imagenes {
+  id bigint [pk, increment]
+  punto_entrega_id bigint [ref: > puntos_entrega.id, note: 'ON DELETE CASCADE']
+  imagen varchar
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table tarifas_domicilio {
+  id bigint [pk, increment]
+  ciudad varchar(30)
+  zona varchar(80)
+  costo decimal(10,2) [note: 'Costo adicional de la entrega a domicilio']
+  tiempo varchar(80) [null]
+  descripcion varchar(255) [null]
+  activo boolean [default: true]
+  orden int [default: 0]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table empresas_encomienda {
+  id bigint [pk, increment]
+  nombre varchar(120)
+  tipo varchar(10) [note: 'flota o aerea']
+  telefono varchar(60) [null]
+  direccion_origen varchar(255) [null]
+  maps_url varchar(500) [null]
+  notas text [null]
+  activo boolean [default: true]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table tarifas_encomienda {
+  id bigint [pk, increment]
+  empresa_id bigint [ref: > empresas_encomienda.id, note: 'ON DELETE CASCADE']
+  departamento varchar(40) [note: 'Departamento de Bolivia']
+  ciudad_destino varchar(80) [null]
+  precio decimal(10,2)
+  detalle varchar(120) [null]
+  tiempo varchar(80) [null]
+  activo boolean [default: true]
+  created_at timestamp
+  updated_at timestamp
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Sin fotografía">
+  <rect width="600" height="600" fill="#F3EFCB"/>
+  <g fill="none" stroke="#435A86" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+    <circle cx="205" cy="360" r="62"/>
+    <circle cx="405" cy="360" r="62"/>
+    <path d="M205 360 L265 270 H335 L405 360"/>
+    <path d="M265 270 L240 235 H205"/>
+    <path d="M335 270 L355 230 H395"/>
+  </g>
+  <text x="300" y="500" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#435A86" opacity=".6">Sin fotografía</text>
+</svg>
